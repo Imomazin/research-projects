@@ -5,7 +5,9 @@ from pathlib import Path
 sys.path.insert(0, __import__("os").path.dirname(__file__))
 from pifetch import RAW, Manifest, get, sha
 
-out = RAW / "UK Major Projects"; files = out / "files"; files.mkdir(parents=True, exist_ok=True)
+import shutil
+out = RAW / "UK Major Projects"; files = out / "files"
+shutil.rmtree(files, ignore_errors=True); files.mkdir(parents=True, exist_ok=True)
 m = Manifest(out, "UK01", "Open Government Licence v3.0", True, "gov.uk content API; departmental GMPP data")
 col = json.loads(get("https://www.gov.uk/api/content/government/collections/major-projects-data"))
 docs = col["links"]["documents"]
@@ -28,7 +30,8 @@ for d in docs:
             b = get(url, pause=0.3)
         except Exception as e:
             errors.append({"url": url, "error": repr(e)}); continue
-        name = re.sub(r"[^A-Za-z0-9.\- ]+", " ", url.rsplit("/", 1)[-1]).strip()
+        slug = bp.rsplit("/", 1)[-1]
+        name = slug + " -- " + re.sub(r"[^A-Za-z0-9.\- ]+", " ", url.rsplit("/", 1)[-1]).strip()
         p = files / name
         p.write_bytes(b); m.add_file(p, extra={"publication": bp, "public_updated_at": d.get("public_updated_at"), "url": url})
         index.append({"publication": bp, "title": d.get("title"), "attachment": a.get("title"), "url": url, "downloaded": True,
