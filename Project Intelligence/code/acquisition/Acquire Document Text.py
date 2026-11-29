@@ -9,6 +9,8 @@ import argparse, csv, gzip, json, re, sys, time
 from pathlib import Path
 sys.path.insert(0, __import__("os").path.dirname(__file__))
 from pifetch import PROJECT, RAW, Manifest, get, sha, now
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "pipeline"))
+import piextract
 
 KEYS = re.compile(r"(OVERALL RATINGS|Overall Ratings|Progress towards achievement of PDO|Overall Implementation Progress|"
                   r"Overall Risk Rating|Key Dates|KEY DATES|Original Closing Date|Revised Closing Date|Closing Date|"
@@ -37,20 +39,31 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--list", required=True); ap.add_argument("--name", required=True)
 ap.add_argument("--shard", type=int, default=0); ap.add_argument("--of", type=int, default=1)
 ap.add_argument("--pdf-check", action="store_true")
+ap.add_argument("--compact", action="store_true", help="smaller excerpts plus in-runner parsed fields")
 a = ap.parse_args()
 sel = list(csv.DictReader(open(PROJECT / a.list, encoding="utf-8")))
 sel = [r for i, r in enumerate(sel) if i % a.of == a.shard]
 out = RAW / "World Bank Document Text" / a.name; out.mkdir(parents=True, exist_ok=True)
 tag = f"shard {chr(65 + a.shard)}" if a.of > 1 else "all"
-m = Manifest(out, "WB03 WB04", "World Bank documents: CC BY 3.0 IGO unless the document states otherwise (verify per document)", "excerpts only",
-             f"selection {a.list}; {tag}")
+m = Manifest(out, "WB03 WB04", name=f"manifest {tag}.json", licence="World Bank documents: CC BY 3.0 IGO unless the document states otherwise (verify per document)", redistribution="excerpts only",
+             notes=f"selection {a.list}; {tag}")
 rows, errs = [], []
 for i, r in enumerate(sel):
     url = (r.get("txturl") or "").replace("http://", "https://")
     rec = {"doc_id": r["doc_id"], "project_id": r["project_id"], "docty": r.get("docty"), "txturl": url, "retrieved_utc": now()}
     try:
         b = get(url, tries=4, pause=0.15); t = b.decode("utf-8", "replace")
-        rec.update(text_sha256=sha(b), text_bytes=len(b), text_chars=len(t), excerpt=excerpt(t))
+        if a.compact:
+            rec.update(text_sha256=sha(b), text_bytes=len(b), text_chars=len(t), excerpt=excerpt(t, head=3000, win=700, cap=14000))
+            try:
+                if (r.get("docty") or "").startswith("Implementation"):
+                    rec["parsed"] = piextract.isr(t)
+                else:
+                    rec["parsed"] = piextract.restructuring(r.get("title"), t)
+            except Exception as ex:
+                rec["parse_error"] = repr(ex)[:200]
+        else:
+            rec.update(text_sha256=sha(b), text_bytes=len(b), text_chars=len(t), excerpt=excerpt(t))
     except Exception as e:
         rec.update(error=repr(e)[:300]); errs.append(rec["doc_id"])
     if a.pdf_check and r.get("pdfurl"):

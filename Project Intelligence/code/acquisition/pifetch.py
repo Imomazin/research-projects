@@ -43,8 +43,8 @@ def file_sha(path):
 
 class Manifest:
     """Per-source manifest written beside the data it describes."""
-    def __init__(self, folder, source_id, licence, redistribution, notes=""):
-        self.folder = Path(folder); self.folder.mkdir(parents=True, exist_ok=True)
+    def __init__(self, folder, source_id, licence, redistribution, notes="", name="manifest.json"):
+        self.folder = Path(folder); self.folder.mkdir(parents=True, exist_ok=True); self.name = name
         self.meta = {"source_id": source_id, "licence": licence, "redistribution_allowed": redistribution,
                      "notes": notes, "started_utc": now(), "files": [], "requests": []}
     def request(self, url, body, records=None):
@@ -58,7 +58,7 @@ class Manifest:
         self.meta["files"].append(rec)
     def save(self, **extra):
         self.meta.update(extra); self.meta["finished_utc"] = now()
-        (self.folder / "manifest.json").write_text(json.dumps(self.meta, indent=1), encoding="utf-8")
+        (self.folder / self.name).write_text(json.dumps(self.meta, indent=1), encoding="utf-8")
 
 def write_jsonl_gz(path, rows):
     n = 0
