@@ -74,4 +74,13 @@ Unit: project-year in the UK Government Major Projects Portfolio data releases. 
 
 ## Deviation log
 
-None yet.
+Recorded 29 November 2026, after the primary models were run.
+
+1. Availability-lag figure. Section "Timing rules" cites a median 15.5-day lag from an interactive check of the archive date against the WDS document date (70 ISRs). The scripted audit comparing the archive date with the disclosure date gives a median of 15 days (57 ISRs; `results/feasibility/Pilot Audit.json`). The timing rule is unchanged.
+2. Original closing date. Where the first ISR lacks an original closing date, the earliest ISR that reports one is used.
+3. Gradient boosting at D2 was not fitted because training events numbered 192, below the pre-set 200. This follows the protocol.
+4. Y3 is uninformative: the first and latest evaluations agree for all 1,799 D1 projects.
+5. Gate 5 code corrections made before interpretation: the duration column in the response-timing script was renamed after a pandas transpose clash; the sign of the ordinal concordance score was corrected.
+6. Engineering corrections made before any analysis used the affected data: loan-statement dates (MM/DD/YYYY) were first truncated incorrectly and re-aggregated; UK attachments with identical file names were re-downloaded with publication prefixes; artifact merging was changed so that each acquisition job uploads only the files it created.
+7. UK release year 2025 (NISTA 2024-25) has no CSV attachment in the collection, so 2024 releases are linked to 2026 releases through the two-year linking rule.
+8. The go and no-go thresholds in the feasibility report were written down after the pilot metrics were computed and before full extraction.

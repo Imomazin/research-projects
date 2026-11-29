@@ -29,7 +29,8 @@ def sample_flow():
     for i, (_, r) in enumerate(keep.iterrows()):
         y = len(keep) - i
         ax.add_patch(plt.Rectangle((0.02, y - 0.38), 0.72, 0.76, fill=False, edgecolor=INK, lw=0.8))
-        ax.text(0.04, y, r.step, va="center", fontsize=8.5, color=INK)
+        lab = r.step.replace("D1: projects open at decision point with at least one disclosed ISR", "Open at mid-implementation point, one or more ISRs disclosed").replace("D1: training projects", "Training cohort (approved FY2011 to FY2015)").replace("D1: test projects", "Test cohort (approved FY2016 or later)")
+        ax.text(0.04, y, lab, va="center", fontsize=8.5, color=INK)
         ax.text(0.71, y, f"{int(r['count']):,}", va="center", ha="right", fontsize=9, color=INK, weight="bold")
         if i < len(keep) - 1: ax.annotate("", xy=(0.38, y - 0.4), xytext=(0.38, y - 0.6), arrowprops=dict(arrowstyle="<-", color=GREY, lw=0.8))
     ax.set_xlim(0, 0.8); ax.set_ylim(0.4, len(keep) + 0.6)
@@ -43,8 +44,8 @@ def ratings_by_year():
     ax.plot(d.year, d.share_warning * 100, color=INK, marker="o", ms=3.5, label="ISRs with PDO or IP at Moderately Unsatisfactory or worse")
     ax.plot(d.year, d.share_risk_high_or_substantial * 100, color=BLUE, ls="--", marker="s", ms=3.5, label="ISRs with overall risk Substantial or High")
     ax.set_ylabel("Share of ISRs disclosed in year (%)"); ax.set_xlabel("Calendar year of ISR disclosure"); ax.set_ylim(0, None)
-    ax.legend(frameon=False, fontsize=8, loc="upper left"); ax.set_title("Warning and risk signals in public ISRs, 2011 to 2026", loc="left", fontsize=10)
-    fig.text(0.0, -0.04, SRC + " 2026 is a partial year.", fontsize=7); save(fig, "Warning Signals By Year")
+    ax.legend(frameon=False, fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=1); ax.set_title("Warning and risk signals in public ISRs, 2011 to 2026", loc="left", fontsize=10)
+    fig.text(0.0, -0.2, SRC + " 2026 is a partial year.", fontsize=7); save(fig, "Warning Signals By Year")
 
 def cumulative_incidence():
     a = pd.read_csv(R / "response timing" / "Cumulative Incidence Restructuring.csv"); b = pd.read_csv(R / "response timing" / "Cumulative Incidence Closure.csv")

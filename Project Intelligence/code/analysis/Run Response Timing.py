@@ -43,19 +43,19 @@ def timing(m, pan, ev):
     d = d.merge(after, left_on="project_id", right_index=True, how="left")
     end = np.where(d.status == "Closed", d.closing_date_current, CUTOFF)
     d["end_date"] = pd.to_datetime(end)
-    d["T"] = ((d.resp_date.fillna(d.end_date) - d.warn_date).dt.days / 30.44).clip(lower=0.01)
+    d["months"] = ((d.resp_date.fillna(d.end_date) - d.warn_date).dt.days / 30.44).clip(lower=0.01)
     d["event"] = np.where(d.resp_date.notna() & (d.resp_date <= d.end_date), 1, np.where(d.status == "Closed", 2, 0))
-    d = d[d.T.notna()]
-    ajf = AalenJohansenFitter(seed=1); ajf.fit(d.T, d.event, event_of_interest=1)
+    d = d[d["months"].notna()]
+    ajf = AalenJohansenFitter(seed=1); ajf.fit(d["months"], d.event, event_of_interest=1)
     ci = ajf.cumulative_density_.reset_index(); ci.columns = ["months", "cumulative_incidence_restructuring"]
-    ajf2 = AalenJohansenFitter(seed=1); ajf2.fit(d.T, d.event, event_of_interest=2)
+    ajf2 = AalenJohansenFitter(seed=1); ajf2.fit(d["months"], d.event, event_of_interest=2)
     ci2 = ajf2.cumulative_density_.reset_index(); ci2.columns = ["months", "cumulative_incidence_closure_without_restructuring"]
     ci.to_csv(OUT / "Cumulative Incidence Restructuring.csv", index=False); ci2.to_csv(OUT / "Cumulative Incidence Closure.csv", index=False)
     def at(c, col, t): s = c[c.months <= t]; return float(s[col].iloc[-1]) if len(s) else 0.0
     summ = {"C2 projects with a warning": int(len(d)), "restructured after warning": int((d.event == 1).sum()),
             "closed without restructuring after warning": int((d.event == 2).sum()), "censored ongoing": int((d.event == 0).sum()),
             **{f"cumulative incidence of restructuring by {t} months": at(ci, "cumulative_incidence_restructuring", t) for t in (6, 12, 24, 36)},
-            "median months warning to restructuring among restructured": float(d[d.event == 1].T.median())}
+            "median months warning to restructuring among restructured": float(d[d.event == 1]["months"].median())}
     return d, summ
 
 def landmark(m, pan, ev, L=12, threshold=3):
