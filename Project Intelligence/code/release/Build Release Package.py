@@ -59,7 +59,7 @@ def strip_keys(o):
     return o
 
 
-FIELD_RE = re.compile(r"\d|:|\b(Date|Project|Country|Countries|Region|Sector|Board|Approval|Closing|Original|Financing|Beneficiary|"
+FIELD_RE = re.compile(r"\d{2,}|\d/|:|\b(Date|Project|Country|Countries|Region|Sector|Board|Approval|Closing|Original|Financing|Beneficiary|"
                       r"Instrument|Lending|Report|ISR|Implementing|Agency|Status|Investment|Loan|Credit|Grant|Restructuring|"
                       r"Paper|Additional|Basic|Information|Results|Objective|Rating|Risk|Overall|Progress)\b")
 
@@ -74,6 +74,8 @@ def redact_text(text):
     for i in range(0, len(lines), 2):
         line = lines[i]
         stripped = line.strip()
+        if pending and stripped == ":":
+            continue
         is_label_line = bool(ROLE_RE.match(stripped))
         if pending and col is not None and stripped and not is_label_line:
             cut = col
@@ -84,6 +86,8 @@ def redact_text(text):
                 cut = gap + 2
             if len(line) > cut and line[cut:].strip():
                 lines[i] = line[:cut] + "  [redacted]"
+            elif not FIELD_RE.search(stripped):
+                lines[i] = line[:len(line) - len(line.lstrip())] + "[redacted]"
             pending, col = False, None
             continue
         if pending and not is_label_line:
@@ -122,7 +126,7 @@ def redact_text(text):
                 out.append(" " * (len(trail) - len(trail.rstrip())))
             elif body_end == len(line):
                 label_only = True
-                label_col = m.start() if line[:m.start()].strip() else None
+                label_col = m.start() if line[:m.start()].strip() and re.search(r"\S\s{3,}\S", line[:m.end()]) else None
             pos = body_end
         out.append(line[pos:])
         lines[i] = "".join(out)
@@ -175,8 +179,43 @@ def strip_raw(r):
     return r, changed
 
 
+def _countries():
+    f = P / "datasets/raw/World Bank Country Codes/Countries.jsonl.gz"
+    names = set()
+    if f.exists():
+        with gzip.open(f, "rt", encoding="utf-8") as h:
+            for line in h:
+                names.add(json.loads(line)["name"].strip().lower())
+    return names | {"west bank and gaza", "kyrgyz republic", "turkey", "world", "africa", "central african re"}
+
+
+COUNTRIES = _countries()
+NAME_RE = re.compile(r"[A-Z][a-z]+\.?(?:[ -][A-Z][a-zA-Z'.-]+){1,3}")
+
+
+def second_pass(e):
+    """Catch names left after a role label in irregular layouts: a capitalised two to four word
+    token that is not a country, a field label or another role label."""
+    out, pos = [], 0
+    for m in ROLE_RE.finditer(e):
+        if m.start() < pos:
+            continue
+        g = re.match(r"[\s:]*", e[m.end():])
+        start = m.end() + g.end()
+        seg = re.match(r"[^\r\n]{0,60}", e[start:]).group(0)
+        token = seg.split("  ")[0].strip().rstrip(",")
+        tok_name = re.match(NAME_RE, token)
+        if (tok_name and tok_name.group(0) == token.split(",")[0].strip() and token.lower() not in COUNTRIES
+                and not FIELD_RE.search(token) and not ROLE_RE.match(token) and not token.startswith("[redacted]")):
+            end = start + len(seg.split("  ")[0].rstrip())
+            out.append(e[pos:start]); out.append("[redacted]"); pos = end
+    out.append(e[pos:])
+    return "".join(out)
+
+
 def redact_excerpt(r):
     r["excerpt"], k = redact_text(r.get("excerpt") or "")
+    r["excerpt"] = second_pass(r["excerpt"])
     r["excerpt_note"] = "staff names after role labels replaced with [redacted]; text_sha256 refers to the full original document"
     return r, k
 
@@ -200,9 +239,12 @@ def main():
                 for m in ROLE_RE.finditer(e):
                     checked += 1
                     nxt = re.match(r"[\s:]*([^\r\n]{0,45})", e[m.end():]).group(1)
-                    if nxt and not nxt.startswith("[redacted]") and not ROLE_RE.match(nxt) and not re.match(r"[A-Z][A-Za-z /&()-]{1,40}:", nxt) and re.match(r"[A-Z][a-z]+\.?\s+[A-Z]", nxt):
+                    w = nxt.split("  ")[0].strip()
+                    if (nxt and not nxt.startswith("[redacted]") and not ROLE_RE.match(nxt) and re.match(r"[A-Z][a-z]+\.?\s+[A-Z]", nxt)
+                            and w.lower() not in COUNTRIES and not FIELD_RE.search(w)):
                         residual += 1
-    log["residual_check"] = {"role_labels_checked": checked, "followed_by_capitalised_name_pattern": residual}
+    log["residual_check"] = {"role_labels_checked": checked, "followed_by_capitalised_name_pattern": residual,
+                            "note": "excludes country names and field labels; flagged cases should be reviewed by hand"}
     (STAGE / "release").mkdir(exist_ok=True)
     (STAGE / "release" / "Redaction Log.json").write_text(json.dumps(log, indent=1), encoding="utf-8")
     manifest = []
