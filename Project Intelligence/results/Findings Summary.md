@@ -69,7 +69,7 @@ Project-release panel from 12 releases (2013 to 2024 as predictor years), 405 li
 
 | Check | Result | File |
 |---|---|---|
-| Shuffled outcome (leakage test) | AUROC 0.49 to 0.51 for all models | `results/shuffled D1` |
+| Shuffled outcome (pipeline sanity check; does not test temporal leakage) | AUROC 0.49 to 0.51 for all models | `results/shuffled D1` |
 | Split by closing FY instead of approval FY | I 0.618, B2 0.614, triage 0.648; I minus B2 +0.005 (−0.020 to 0.029) | `results/closing_split D1` |
 | Excluding FY2020 and FY2021 approvals | I 0.610, B2 0.595, triage 0.634; I minus B2 +0.016 (−0.016 to 0.050) | `results/no_covid D1` |
 | Complete cases only | I 0.616, B2 0.608, triage 0.625 | `results/complete_case D1` |

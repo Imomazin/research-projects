@@ -63,7 +63,7 @@ NOTES = {  # doi (lower case) -> (stream, use in this study, distinction from th
 "10.1161/circulationaha.115.017719": ("Methods", "Competing risks in practice", "Methods"),
 "10.1093/aje/kwm324": ("Methods", "Immortal time bias; motivates landmark design", "Methods"),
 "10.1017/s1876404511200046": ("Methods", "WGI methodology and measurement error", "Methods"),
-"10.1108/ijmpb-07-2025-0269": ("Prior work of the authors", "Project control practices (Ambituuni, Enang and colleagues)", "Survey-based project control; this study uses administrative records"),
+"10.1108/ijmpb-07-2025-0269": ("Prior work of the authors", "Project control practices (Ambituuni with Amoozad Mahdiraji, Iniobong John Enang and Zhang); the Enang co-author is Iniobong John Enang, not Imo J. Enang", "Survey-based project control; this study uses administrative records"),
 "10.1108/ecam-02-2025-0273": ("Prior work of the authors", "Infrastructure transparency and anticorruption (Ambituuni)", "Governance of infrastructure projects; supports ecosystem dimension"),
 "10.1016/j.jbusres.2021.04.048": ("Prior work of the authors", "Strategic agility in project-based organisations (Ambituuni and colleagues)", "Qualitative HRM"),
 "10.1108/sl-03-2025-0049": ("Prior work of the authors", "Integrative leadership in complex adaptive systems (Enang and colleagues), Strategy & Leadership", "Leadership framing for the target journal"),
