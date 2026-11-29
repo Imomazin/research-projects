@@ -41,7 +41,7 @@ At the primary decision point (midpoint of planned implementation), on 749 test 
 
 I minus B2: +0.012 AUROC (95% CI −0.018 to 0.042), one-sided p = 0.22 (`Paired AUROC Differences.csv`). H1 is not supported. Calibration slopes below one for B2 and I show that the training-cohort models are too confident on the later cohort.
 
-At the secondary decision point (12 months before original closing), on 724 test projects with 122 events (`results/primary D2`): B1 0.711, B2 0.708, I 0.741 and triage 0.737. I minus B2 is +0.034 (0.009 to 0.058), one-sided p = 0.001, and the integrated model is well calibrated (slope 1.01, intercept −0.07). Gradient boosting was not fitted at D2 because the training cohort had 192 events, below the pre-set 200.
+At the secondary decision point (12 months before original closing), on 724 test projects with 122 events (`results/primary D2`): B1 0.711, B2 0.708, I 0.741 and triage 0.737. I minus B2 is +0.034 (0.009 to 0.058), one-sided p = 0.002, and the integrated model is well calibrated (slope 1.01, intercept −0.07). Gradient boosting was not fitted at D2 because the training cohort had 192 events, below the pre-set 200.
 
 ## RQ4 and H4: fixed review capacity
 
