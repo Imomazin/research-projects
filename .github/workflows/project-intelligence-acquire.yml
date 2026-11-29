@@ -4,7 +4,6 @@ on:
     branches: ["research/project-intelligence"]
     paths:
       - "Project Intelligence/code/acquisition/job.txt"
-      - ".github/workflows/project-intelligence-acquire.yml"
   workflow_dispatch:
 permissions:
   contents: write
@@ -26,7 +25,7 @@ jobs:
           inc=[]
           for i,l in enumerate(lines):
               s,_,a=l.partition("|")
-              inc.append({"script":s.strip(),"args":a.strip(),"label":(s.strip().replace(".py","")+" "+a.strip()).strip()})
+              inc.append({"script":s.strip(),"args":a.strip(),"label":(s.strip().replace(".py","")+" "+a.replace("/"," ").replace('"',"").replace("--","")).strip()})
           print("matrix="+json.dumps({"include":inc}))
           PY
   run:
