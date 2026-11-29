@@ -12,10 +12,11 @@ repository in four ways:
    are included.
 
 Run: python "code/release/Build Release Package.py" <tag>
-Output: release/<package name>.zip and a manifest of SHA-256 hashes for every file.
+Output: <PI_RELEASE_DIR>/<package name>.zip (default: a release-build folder beside the repository) with a SHA-256 manifest of every file.
 """
 import gzip
 import hashlib
+import os
 import json
 import re
 import shutil
@@ -26,7 +27,7 @@ from pathlib import Path
 P = Path(__file__).resolve().parents[2]
 TAG = sys.argv[1] if len(sys.argv) > 1 else "untagged"
 NAME = "Project Intelligence Reproducibility Package"
-OUT = P.parent / "release-build"
+OUT = Path(os.environ.get("PI_RELEASE_DIR", str(P.parent.parent / "release-build")))  # outside the repository
 STAGE = OUT / NAME
 SKIP_DIRS = {"__pycache__", ".pytest_cache"}
 SKIP_PATHS = {Path("datasets/raw/UK Major Projects/files")}
