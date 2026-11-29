@@ -44,14 +44,22 @@ jobs:
         run: pip install "pandas>=2.2,<3" "openpyxl>=3.1,<4" "odfpy>=1.4,<2" "pdfplumber>=0.11,<0.12"
       - name: Run ${{ matrix.label }}
         run: |
+          touch /tmp/step-start; sleep 1
           mkdir -p "Project Intelligence/datasets/raw/logs"
           set -o pipefail
           python "Project Intelligence/code/acquisition/${{ matrix.script }}" ${{ matrix.args }} 2>&1 | tee "Project Intelligence/datasets/raw/logs/${{ matrix.label }}.txt"
+      - name: Stage only files created or changed by this step
+        if: always()
+        run: |
+          mkdir -p /tmp/stage
+          cd "Project Intelligence/datasets/raw"
+          find . -type f -newer /tmp/step-start -print0 | xargs -0 -I{} cp --parents "{}" /tmp/stage/
+          find /tmp/stage -type f | head -50
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: out ${{ strategy.job-index }}
-          path: Project Intelligence/datasets/raw
+          path: /tmp/stage
           retention-days: 7
   commit:
     needs: run
