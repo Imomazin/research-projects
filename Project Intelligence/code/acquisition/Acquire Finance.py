@@ -1,6 +1,6 @@
 """IBRD Statement of Loans and Guarantees historical data (DS00975 RS00905) and the IDA
 historical counterpart. The raw files are large, so they are streamed, hashed and
-aggregated to loan/credit x snapshot month; aggregates are stored with the raw hash."""
+aggregated to project x statement date (End of Period, parsed from MM/DD/YYYY); aggregates are stored with the raw hash."""
 import csv, gzip, hashlib, io, json, re, sys, tempfile
 from collections import defaultdict
 from pathlib import Path
@@ -64,14 +64,17 @@ for label, url in targets:
         c_status = col("loan status", "credit status")
         for r in rd:
             nrows += 1
-            key = (r.get(c_proj, ""), (r.get(c_date, "") or "")[:7])
+            raw_d = (r.get(c_date, "") or "").strip()
+            mdy = re.match(r"(\d{1,2})/(\d{1,2})/(\d{4})", raw_d)
+            iso = f"{mdy.group(3)}-{int(mdy.group(1)):02d}-{int(mdy.group(2)):02d}" if mdy else raw_d[:10]
+            key = (r.get(c_proj, ""), iso)
             a = agg[key]
             for c in num:
                 try: a[c] += float((r.get(c) or "0").replace(",", ""))
                 except ValueError: pass
             a["_loans"] += 1
             if c_status: meta.setdefault(key, set()).add(r.get(c_status, ""))
-    rows = [{"project_id": k[0], "snapshot_month": k[1], **dict(v), "statuses": sorted(meta.get(k, []))} for k, v in agg.items()]
+    rows = [{"project_id": k[0], "snapshot_date": k[1], **dict(v), "statuses": sorted(meta.get(k, []))} for k, v in agg.items()]
     path = out / f"{label} project snapshot aggregates.jsonl.gz"
     write_jsonl_gz(path, rows)
     m.add_file(path, records=len(rows))
