@@ -1,6 +1,6 @@
 # Data acquisition and governance
 
-The source register contains official publisher landing pages checked 29 November 2026. Actual bulk downloads have not been completed. World Bank Projects & Operations is publicly catalogued under CC BY 4.0; check each other dataset and each document's terms independently before redistribution. Do not assume all public documents are open licensed.
+The source register contains official publisher landing pages checked 29 November 2026, now updated with actual acquisition status and record counts. Downloads were completed on 29 November 2026 by `.github/workflows/project-intelligence-acquire.yml`; see `metadata/Download Manifest.csv`. World Bank Projects & Operations is publicly catalogued under CC BY 4.0; check each other dataset and each document's terms independently before redistribution. Do not assume all public documents are open licensed.
 
 Use https://search.worldbank.org/api/v3/projects for project metadata and https://search.worldbank.org/api/v3/wds for document metadata (documented rows/os pagination). Use the current publisher export for IEG, finance and procurement, recording actual download endpoints. Capture API responses unchanged and retain retrieval dates, SHA-256 hashes, file sizes, terms, schema and row counts. Respect rate limits and access controls. No paid subscriptions.
 

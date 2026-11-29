@@ -1,9 +1,27 @@
 variable,table,grain,source_id,definition,availability_rule,role,validation_rule
-project_id,project_master,project,WB01,World Bank project identifier,Project approval or public disclosure,join key,Unique within master
-report_date,report_panel,project-report,WB03,Document reporting date,Verify against publication timestamp,time,Not later than cutoff
-outcome_rating,outcomes,project,WB02,Independent development outcome rating,After evaluation,Outcome only,Ordinal mapping documented
-warning_signal,report_panel,project-report,WB03,Pre-specified deterioration indicator,Report disclosure date,Predictor,No future records
-response_date,interventions,project-event,WB04,First documented management response,Verify event and disclosure dates,Time-varying exposure,Not before documented signal for delay analysis
-finance_snapshot_date,finance,loan-snapshot,WB05,Snapshot date,Historical snapshot availability,time,Aggregate before joining
-country_iso3,project_master,project-country,WB01,Standard country code,Known at observation,join key,Explicit multi-country mapping
-governance_effectiveness,context,country-year,WB07,Country governance indicator,Use lagged available vintage,Context,Missing not zero
+project_id,all tables,project,WB01,World Bank project identifier,Known at approval,join key,Unique in Project Master and Features
+seq_no,ISR Panel,project-ISR,WB03,ISR sequence number from document text or WDS title,ISR disclosure,key,Unique with project_id after deduplication
+report_date,ISR Panel,project-ISR,WB03,WDS disclosure date (document date if absent),Disclosure date,time,Not after decision date when used as feature
+pdo_cur / pdo_prev,ISR Panel,project-ISR,WB03,Progress towards achievement of PDO; 6 Highly Satisfactory to 1 Highly Unsatisfactory; current and previous columns,ISR disclosure,signal,Chain consistency and PDF agreement in Validation Ledger
+ip_cur / ip_prev,ISR Panel,project-ISR,WB03,Overall Implementation Progress; same 6-point coding,ISR disclosure,signal,As above
+risk_cur / risk_prev,ISR Panel,project-ISR,WB03,Overall Risk Rating; 1 Low to 4 High,ISR disclosure,signal,As above
+layout,ISR Panel,project-ISR,WB03,ISR text layout (old about 2010-2016 or new),n/a,audit,n/a
+event_date,Response Events,project-event,WB04,Disclosure date of restructuring or additional financing document; same-kind events within 14 days merged,Disclosure date,response,Deduplicated
+pp_kind,Response Events,project-event,WB04,restructuring or additional financing from title and text rules,n/a,response,Pilot: 181 of 183 classified
+chg_*,Response Events,project-event,WB04,Keyword flags for restructuring content,n/a,descriptive only,Not validated; not used in models
+y1,Outcomes and Features,project,WB02,1 if first ICRR outcome Moderately Unsatisfactory or worse; 0 if Moderately Satisfactory or better,After evaluation,outcome only,Never a predictor
+y2,Outcomes and Features,project,WB02,First ICRR outcome on 6-point scale,After evaluation,outcome only,
+y3,Outcomes and Features,project,WB02,y1 using latest IEG evaluation,After evaluation,outcome only,Identical to y1 in cohort
+decision_date,Features,project,derived,D1 midpoint of approval to original closing; D2 original closing minus 12 months,Known at approval,time,
+pdo_last / ip_last / risk_last,Features,project,WB03,Ratings in latest ISR disclosed by decision date,Decision date,predictor B1/B2/I,Test: no records after decision date
+pdo_min / ip_min,Features,project,WB03,Lowest rating to decision date,Decision date,predictor I,
+n_downgrades,Features,project,WB03,ISRs where PDO or IP fell from the previous ISR,Decision date,predictor I,
+share_warning,Features,project,WB03,Share of ISRs with PDO or IP Moderately Unsatisfactory or worse,Decision date,predictor I,
+risk_rose,Features,project,WB03,1 if latest risk rating above first rated,Decision date,predictor I,
+n_isr / max_gap_months / months_since_last_isr,Features,project,WB03,Reporting cadence measures,Decision date,predictor I,
+n_restructurings / n_af,Features,project,WB04,Disclosed restructurings and additional financings to decision date,Decision date,predictor I,Test: counts match event table
+disbursed_share,Features,project,WB05 WB09,Disbursed over (original minus cancelled) at latest monthly statement on or before decision date; IBRD and IDA only,Statement date,predictor B2/I,Missing not zero
+log_commitment,Features,project,WB01,log(1 + total commitment US$),Approval,predictor B2/I,
+ieg_region / practice_group / lending_group / fcs,Features,project,WB02,Categorical project and country descriptors from IEG records,Recorded at evaluation; stable descriptors,predictor B2/I,
+wgi_ge / wgi_rq,Features,project,WB07,WGI government effectiveness / regulatory quality estimate for the year before approval (vintage 2026-09-25),Lagged,predictor I / moderator,Missing for multi-country projects
+split,Features,project,derived,train if approval FY2011 to FY2015; test if FY2016 or later,n/a,design,Project-disjoint test

@@ -1,0 +1,84 @@
+name: Project Intelligence acquisition
+on:
+  push:
+    branches: ["research/project-intelligence"]
+    paths:
+      - "Project Intelligence/code/acquisition/job.txt"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: project-intelligence-acquire
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          lines=[l.strip() for l in open("Project Intelligence/code/acquisition/job.txt") if l.strip() and not l.startswith("#")]
+          inc=[]
+          for i,l in enumerate(lines):
+              s,_,a=l.partition("|")
+              inc.append({"script":s.strip(),"args":a.strip(),"label":(s.strip().replace(".py","")+" "+a.replace("/"," ").replace('"',"").replace("--","")).strip()})
+          print("matrix="+json.dumps({"include":inc}))
+          PY
+  run:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: pip install "pandas>=2.2,<3" "openpyxl>=3.1,<4" "odfpy>=1.4,<2" "pdfplumber>=0.11,<0.12"
+      - name: Run ${{ matrix.label }}
+        run: |
+          touch /tmp/step-start; sleep 1
+          mkdir -p "Project Intelligence/datasets/raw/logs"
+          set -o pipefail
+          python "Project Intelligence/code/acquisition/${{ matrix.script }}" ${{ matrix.args }} 2>&1 | tee "Project Intelligence/datasets/raw/logs/${{ matrix.label }}.txt"
+      - name: Stage only files created or changed by this step
+        if: always()
+        run: |
+          mkdir -p /tmp/stage
+          cd "Project Intelligence/datasets/raw"
+          find . -type f -newer /tmp/step-start -print0 | xargs -0 -I{} cp --parents "{}" /tmp/stage/
+          find /tmp/stage -type f | head -50
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: out ${{ strategy.job-index }}
+          path: /tmp/stage
+          retention-days: 7
+  commit:
+    needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/download-artifact@v4
+        with:
+          path: Project Intelligence/datasets/raw
+          merge-multiple: true
+      - name: Commit outputs and logs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- "Project Intelligence/datasets/raw"
+          if ! git diff --cached --quiet; then
+            git commit -m "Project Intelligence: acquisition outputs ($(head -c 80 'Project Intelligence/code/acquisition/job.txt' | tr '\n' ' '))"
+            for i in 1 2 3; do git pull --rebase origin research/project-intelligence && git push origin HEAD:research/project-intelligence && break; sleep 5; done
+          fi
