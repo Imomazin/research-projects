@@ -1,0 +1,40 @@
+name: Project Intelligence acquisition
+on:
+  push:
+    branches: ["research/project-intelligence"]
+    paths:
+      - "Project Intelligence/code/acquisition/**"
+      - ".github/workflows/project-intelligence-acquire.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: project-intelligence-acquire
+  cancel-in-progress: false
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run acquisition step named in the job file
+        run: |
+          STEP=$(cat "Project Intelligence/code/acquisition/job.txt")
+          echo "Running: $STEP"
+          python "Project Intelligence/code/acquisition/$STEP" 2>&1 | tee "Project Intelligence/datasets/metadata/last acquisition log.txt"
+      - name: Commit outputs and log
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- "Project Intelligence/datasets"
+          if ! git diff --cached --quiet; then
+            git commit -m "Project Intelligence: acquisition outputs [$(cat 'Project Intelligence/code/acquisition/job.txt')]"
+            git pull --rebase origin research/project-intelligence || true
+            git push origin HEAD:research/project-intelligence
+          fi
