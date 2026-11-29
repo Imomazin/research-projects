@@ -18,7 +18,13 @@ sys.path.insert(0, str(P / "code" / "pipeline"))
 import piuk
 OUT = P / "results" / "strict"; OUT.mkdir(parents=True, exist_ok=True); SEED = 20261129
 
+PANEL = P / "datasets" / "processed" / "UK Harmonised Panel.csv"
+
 def panel():
+    """Builds the harmonised UK panel from the raw GMPP files. The release package omits the raw
+    files (they name Senior Responsible Owners), so the saved panel is used when they are absent."""
+    if not (P / "datasets" / "raw" / "UK Major Projects" / "files").exists():
+        return pd.read_csv(PANEL)
     d, _ = piuk.load(); p = piuk.build_panel(d)
     p["wlc_change"] = p.wlc_change.replace([np.inf, -np.inf], np.nan).clip(-1, 3); p["slip_months"] = p.slip_months.clip(-120, 120)
     p["fy_variance"] = pd.to_numeric(p.get("fy_variance_num"), errors="coerce").clip(-100, 300)
@@ -29,7 +35,9 @@ def panel():
     p["interval"] = p.next_year - p.release_year; p["three_point_now"] = p.three_point.astype(float); p["three_point_next"] = nt.astype(float)
     s = p[p.y.notna() & p.dca_now.notna()].copy(); s["split"] = np.where(s.release_year <= 2019, "train", "test")
     keep = ["key", "dept", "release_year", "next_year", "interval", "dca_now", "dca_red_now", "fy_variance", "wlc_change", "slip_months", "three_point_now", "three_point_next", "y", "split"]
-    return s[keep]
+    s = s[keep]
+    s.to_csv(PANEL, index=False)
+    return s
 
 def run(s, label, base, integ):
     tr, te = s[s.split == "train"], s[s.split == "test"]

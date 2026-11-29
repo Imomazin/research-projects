@@ -14,6 +14,8 @@ The core study uses publicly disclosed World Bank project, document, evaluation 
 
 All six gates have been executed on public data. Sources were acquired with checksummed manifests, a 96-project pilot passed its feasibility thresholds, the protocol was frozen before model fitting, the pipeline builds a 1,819-project primary cohort and the empirical analysis is complete. All four primary hypotheses are not supported after Holm adjustment; the main positive results are a validated public reconstruction of World Bank ISR rating histories, slow formal responses to warnings, late-arriving predictive signal and a transparent triage rule that matches statistical models. Start with `results/Findings Summary.md` and `results/Evidence Dossier.csv`. The manuscript itself is for the authors to write (`manuscript/Journal Outline And Recommendations.md`).
 
+A post-protocol point-in-time audit (29 November 2026) removed predictors not available as of each decision date and added a rolling-origin design. H1 to H4 remain unsupported, the D2 increment weakens, the government effectiveness main effect is withdrawn and the UK adverse result holds. See `research-design/Post Protocol Sensitivity And Deviation Reconciliation.md`, `datasets/Data Inventory And Licences.md` and the audit columns of `results/Evidence Dossier.csv`.
+
 ## Navigation
 
 - [Dataset register](datasets/source_register.csv)
