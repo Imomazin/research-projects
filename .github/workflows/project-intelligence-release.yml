@@ -1,0 +1,50 @@
+name: Project Intelligence release
+# Run manually from the Actions tab after the authors approve the outputs.
+# Builds the redacted reproducibility package from the named commit, creates an annotated tag
+# and a GitHub release and uploads the package with its SHA-256.
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: "Commit to release"
+        required: true
+        default: "040f73c849e24c5e02ed80e329ad4a4d77f43e63"
+      tag:
+        description: "Tag name"
+        required: true
+        default: "project-intelligence-v1.1"
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.commit }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Build package
+        env:
+          PI_RELEASE_DIR: ${{ runner.temp }}/release
+        run: |
+          python "Project Intelligence/code/release/Build Release Package.py" "${{ inputs.tag }}"
+          cd "$PI_RELEASE_DIR"
+          sha256sum "Project Intelligence Reproducibility Package.zip" | tee "Project Intelligence Reproducibility Package.sha256"
+      - name: Tag and release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PI_RELEASE_DIR: ${{ runner.temp }}/release
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "${{ inputs.tag }}" "${{ inputs.commit }}" -m "Project Intelligence reproducibility release ${{ inputs.tag }}"
+          git push origin "refs/tags/${{ inputs.tag }}"
+          gh release create "${{ inputs.tag }}" \
+            "$PI_RELEASE_DIR/Project Intelligence Reproducibility Package.zip" \
+            "$PI_RELEASE_DIR/Project Intelligence Reproducibility Package.sha256" \
+            --title "Project Intelligence reproducibility release ${{ inputs.tag }}" \
+            --notes-file "Project Intelligence/code/release/Release Notes.md" \
+            --verify-tag
