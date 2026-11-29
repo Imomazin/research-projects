@@ -1,6 +1,6 @@
 # Code and run order
 
-Acquisition runs on GitHub-hosted runners through `.github/workflows/project-intelligence-acquire.yml`. Each line of `acquisition/job.txt` becomes one matrix job; pushing a change to that file starts a run, and outputs are committed to `datasets/raw` with per-source manifests.
+Acquisition runs on GitHub-hosted runners through `.github/workflows/project-intelligence-acquire.yml`. Each line of `acquisition/job.txt` becomes one matrix job; pushing a change to that file starts a run and outputs are committed to `datasets/raw` with per-source manifests.
 
 | Order | Command (run from the Project Intelligence folder) | Produces |
 |---|---|---|

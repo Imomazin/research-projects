@@ -1,6 +1,6 @@
 # Empirical findings under Frozen Protocol v1.0
 
-Snapshot 29 November 2026. All four primary hypotheses fail after Holm adjustment. The useful result is a pattern: public supervision signals say little about final outcomes at mid-implementation, become informative closer to completion, and a transparent rating rule matches statistical integration when review capacity is fixed. Every number below is in the named output file. Associations are observational.
+Snapshot 29 November 2026. All four primary hypotheses fail after Holm adjustment. The useful result is a pattern: public supervision signals say little about final outcomes at mid-implementation, become informative closer to completion and a transparent rating rule matches statistical integration when review capacity is fixed. Every number below is in the named output file. Associations are observational.
 
 ## Data and measurement
 
@@ -41,7 +41,7 @@ At the primary decision point (midpoint of planned implementation), on 749 test 
 
 I minus B2: +0.012 AUROC (95% CI −0.018 to 0.042), one-sided p = 0.22 (`Paired AUROC Differences.csv`). H1 is not supported. Calibration slopes below one for B2 and I show that the training-cohort models are too confident on the later cohort.
 
-At the secondary decision point (12 months before original closing), on 724 test projects with 122 events (`results/primary D2`): B1 0.711, B2 0.708, I 0.741 and triage 0.737. I minus B2 is +0.034 (0.009 to 0.058), one-sided p = 0.002, and the integrated model is well calibrated (slope 1.01, intercept −0.07). Gradient boosting was not fitted at D2 because the training cohort had 192 events, below the pre-set 200.
+At the secondary decision point (12 months before original closing), on 724 test projects with 122 events (`results/primary D2`): B1 0.711, B2 0.708, I 0.741 and triage 0.737. I minus B2 is +0.034 (0.009 to 0.058), one-sided p = 0.002 and the integrated model is well calibrated (slope 1.01, intercept −0.07). Gradient boosting was not fitted at D2 because the training cohort had 192 events, below the pre-set 200.
 
 ## RQ4 and H4: fixed review capacity
 
@@ -63,7 +63,7 @@ Holm-adjusted p-values: H1 0.87, H2 1.00, H3 1.00, H4 1.00 (`results/robustness/
 
 ## External transportability test (UK GMPP)
 
-Project-release panel from 12 releases (2013 to 2024 as predictor years), 405 linked projects; 655 training rows (175 events) and 344 test rows (69 events). Baseline current Delivery Confidence Assessment AUROC 0.702 (0.635 to 0.766); integrated with budget variance, whole-life cost change and end-date slippage 0.662 (0.584 to 0.736); difference −0.041 (−0.072 to −0.010) (`results/uk validation`). Adding the published financial and schedule signals made out-of-time prediction worse. Whole-life cost change and slippage are available for only 53% and 59% of test rows, and the assessment scale changed from five to three points in 2022, so this result says the public GMPP fields do not transport the mechanism, not that the mechanism is absent.
+Project-release panel from 12 releases (2013 to 2024 as predictor years), 405 linked projects; 655 training rows (175 events) and 344 test rows (69 events). Baseline current Delivery Confidence Assessment AUROC 0.702 (0.635 to 0.766); integrated with budget variance, whole-life cost change and end-date slippage 0.662 (0.584 to 0.736); difference −0.041 (−0.072 to −0.010) (`results/uk validation`). Adding the published financial and schedule signals made out-of-time prediction worse. Whole-life cost change and slippage are available for only 53% and 59% of test rows and the assessment scale changed from five to three points in 2022, so this result says the public GMPP fields do not transport the mechanism, not that the mechanism is absent.
 
 ## Robustness appendix
 

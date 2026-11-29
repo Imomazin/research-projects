@@ -1,6 +1,6 @@
 # Proposed outline and recommendations for the authors
 
-This file is a planning aid. It proposes structure and points to evidence; it does not contain manuscript text. Emerald does not permit generative AI to create, draft or write any part of a submission, and does not permit AI to generate or report results; authors write and interpret the paper themselves and disclose AI assistance in data engineering and analysis code in line with Emerald's policy (https://www.emerald.com/publish-with-us/pages/publication-ethics, checked 29 November 2026).
+This file is a planning aid. It proposes structure and points to evidence; it does not contain manuscript text. Emerald does not permit generative AI to create, draft or write any part of a submission and does not permit AI to generate or report results; authors write and interpret the paper themselves and disclose AI assistance in data engineering and analysis code in line with Emerald's policy (https://www.emerald.com/publish-with-us/pages/publication-ethics, checked 29 November 2026).
 
 ## Journal requirements (checked 29 November 2026)
 
@@ -22,15 +22,15 @@ Evidence points to a contribution about when project signals become decision-use
 
 ## Executive decision model the evidence can support
 
-Sensing. Supervision ratings at mid-implementation separate eventual failures only weakly (C06), and warning-level ratings stay near a fifth of reports a year while risk ratings rose sharply (C03). Leaders should treat mid-term ratings as weak evidence and ask for corroborating signals, such as reporting gaps and disbursement against plan, rather than more ratings.
+Sensing. Supervision ratings at mid-implementation separate eventual failures only weakly (C06) and warning-level ratings stay near a fifth of reports a year while risk ratings rose sharply (C03). Leaders should treat mid-term ratings as weak evidence and ask for corroborating signals, such as reporting gaps and disbursement against plan, rather than more ratings.
 
 Escalation. A transparent rule ranking projects by latest performance rating and then risk matched or beat statistical models for choosing which projects to review under fixed capacity (C08, C09). An explainable rule is a defensible default; model-based ranking earns its place later in the project life, where integrated signals did improve discrimination and calibration (C07).
 
-Intervention. Formal restructuring follows a first warning slowly (28.3% within 12 months, C04), and early restructuring after a typical warning was not associated with better outcomes (C10). The severe-warning result (C11) suggests reserving rapid formal intervention for severe deterioration, which needs a confirmatory test before it is recommended.
+Intervention. Formal restructuring follows a first warning slowly (28.3% within 12 months, C04) and early restructuring after a typical warning was not associated with better outcomes (C10). The severe-warning result (C11) suggests reserving rapid formal intervention for severe deterioration, which needs a confirmatory test before it is recommended.
 
 Portfolio review. Country government effectiveness is associated with outcomes (C13) but did not change the restructuring association (C12). Context should shape expectations and resourcing rather than the escalation rule.
 
-Human judgement and governance. The results support decision rules that leaders can explain and audit over opaque scores, and they show that public reporting fields alone (UK GMPP, C14) may not carry the signals an organisation holds internally.
+Human judgement and governance. The results support decision rules that leaders can explain and audit over opaque scores and they show that public reporting fields alone (UK GMPP, C14) may not carry the signals an organisation holds internally.
 
 ## Limitations to state
 

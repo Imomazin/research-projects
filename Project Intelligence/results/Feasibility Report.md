@@ -4,7 +4,7 @@ Snapshot date: 29 November 2026. Every figure below comes from files in this rep
 
 ## Decision
 
-Go, with a narrowed design. Public ISR documents can rebuild the World Bank supervision rating history with very high accuracy, the evaluated cohort is large enough for out-of-time prediction and landmark analysis, and the restructuring record is rich enough to time management responses. Two constraints narrowed the research questions: public ISRs start in 2010, so the primary cohort is restricted to projects approved from FY2011 with complete ISR sequences; and restructuring is observed through disclosed documents, so "response" means a disclosed restructuring rather than every management decision.
+Go, with a narrowed design. Public ISR documents can rebuild the World Bank supervision rating history with very high accuracy, the evaluated cohort is large enough for out-of-time prediction and landmark analysis and the restructuring record is rich enough to time management responses. Two constraints narrowed the research questions: public ISRs start in 2010, so the primary cohort is restricted to projects approved from FY2011 with complete ISR sequences; and restructuring is observed through disclosed documents, so "response" means a disclosed restructuring rather than every management decision.
 
 ## Pilot design
 

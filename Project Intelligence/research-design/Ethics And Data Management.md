@@ -2,7 +2,7 @@
 
 ## Data and people
 
-The study uses public, aggregate administrative records about projects and countries: World Bank project metadata, ISR and Project Paper documents, IEG ratings, loan statements, Worldwide Governance Indicators and UK Government Major Projects Portfolio releases. No surveys, interviews or paid data were used. The records name some officials (for example ISR authors, task team leaders and UK Senior Responsible Owners). These names are not used as variables, and the processed tables drop them. The raw metadata snapshots retain the publisher's fields unchanged for provenance.
+The study uses public, aggregate administrative records about projects and countries: World Bank project metadata, ISR and Project Paper documents, IEG ratings, loan statements, Worldwide Governance Indicators and UK Government Major Projects Portfolio releases. No surveys, interviews or paid data were used. The records name some officials (for example ISR authors, task team leaders and UK Senior Responsible Owners). These names are not used as variables and the processed tables drop them. The raw metadata snapshots retain the publisher's fields unchanged for provenance.
 
 Both authors' institutions may still require a low-risk secondary-data ethics declaration. Authors should check the University of Greenwich and the second author's institutional procedures and record the outcome here before submission.
 
