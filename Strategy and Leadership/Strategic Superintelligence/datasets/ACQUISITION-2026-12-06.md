@@ -1,0 +1,7 @@
+# SSI S&L evidence acquisition: 6 December 2026
+
+Source: GitHub Actions run 47704370074, artifact 16010816448. Downloaded files were checked against original SHA-256 checksums. World Bank data: 29,417 nonmissing entity-year-indicator observations, including geographic aggregates; these are not all independent countries or firm-level evidence. OpenAlex: 1,200 unique work IDs from 1,200 retrieved search hits. Relevance is not screened; broad queries are not exact phrase originality searches. Missing World Bank measurements are omitted, not zero-filled. Each indicator is partitioned into numbered CSVs, all of which must be concatenated.
+
+World Bank: World Development Indicators, retrieved 2026-12-06, source URLs in indicators.csv; CC BY 4.0 subject to indicator metadata, original providers and World Bank data terms. See https://data.worldbank.org/summary-terms-of-use. Internet use: ITU; patent applications: WIPO; R&D: UNESCO Institute for Statistics and other national/international sources; GDP: World Bank national accounts and OECD National Accounts. Consult source metadata before reuse. OpenAlex bibliographic metadata CC0; https://help.openalex.org/data/licenses/. Titles and bibliographic identifiers only, no abstracts.
+
+The acquisition log shows failed downloads. FRED files remain in the Actions artifact pending redistribution checks. SEC was skipped. No firm-level case data is inferred from these indicators. No assertion of originality or causal effect is warranted.
