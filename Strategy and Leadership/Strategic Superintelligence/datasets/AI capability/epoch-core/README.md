@@ -1,0 +1,3 @@
+# Epoch AI core model records
+
+15 partitions of the same 3,734 model records in epoch-all-ai-models.csv; selected quantitative and bibliographic fields only. Not additional observations. Source: Epoch AI, https://epoch.ai/data/all_ai_models.csv, retrieved 6 December 2026, CC BY 4.0. Model training compute and cost are often estimated by Epoch; inspect missing values and uncertainty bounds. Excludes the abstract and free-text explanatory fields.
