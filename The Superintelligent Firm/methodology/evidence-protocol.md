@@ -1,24 +1,12 @@
-# Evidence protocol
+# When Everyone Is Intelligent: The Paradox of Strategic Superintelligence
 
-## Questions
-1. What organisational mechanisms turn distributed human-machine intelligence into coordinated strategic action?
-2. Under what governance conditions does autonomous delegation improve or undermine strategic adaptability?
-3. Which theoretical claims are novel relative to collective intelligence, hybrid intelligence, dynamic capabilities, organisational ambidexterity and algorithmic management?
+Target: Strategic Organization. Supersedes the original orchestration-first design.
 
-## Construct boundaries
-Define Strategic Superintelligence (SSI) as a *provisional theoretical construct*, not an observed technological state. Require explicit tests of discriminant conceptual validity. A firm buying AI tools is not sufficient evidence of SSI.
+Puzzle: common intelligence infrastructure may improve individual decision quality while reducing cross-firm strategic diversity. SSI is a provisional capability for generating valuable differentiated commitments under intelligence abundance. Distinguish recommendation similarity, actual commitment similarity, and realised relative performance. None implies the others.
 
-## Data intake
-Register every data source in the registry and record exact URL, release/version, retrieval date, permissions, variable dictionary, population, missingness and transformations. Maintain raw snapshots only when legally permitted. Record failures and absent data.
+Mechanisms: common information and model priors, correlated recommendations, correlated commitments, competitive crowding; moderators include proprietary information, complementary assets, heterogeneous objectives, contestability and disciplined strategic dissent. Rival explanations include industry shocks, institutional isomorphism, imitation, common regulation and pre-existing trends. Convergence can be efficient; divergence can destroy value. No claim that ASI exists.
 
-## Analysis sequence
-1. Systematic scoping and novelty search (record query strings, databases, dates and exclusions)
-2. Construct matrix and competing explanation map
-3. Mechanism-based evidence extraction and rival explanation coding
-4. Within-case process tracing where documentary coverage permits
-5. Cross-case comparison, contradictory instances, boundary conditions
-6. Optional contextual descriptive analysis; avoid unsupported causal inference
-7. Theory refinement, propositions and transparent evidence-to-claim ledger
+Evidence: literature novelty audit, longitudinal public filings, actual investment/product/patent commitments, controlled multi-model scenario experiments and negative cases. Separate conceptual propositions from empirical findings. No primary surveys/interviews required. Public repository: only legally redistributable nonconfidential materials; no credentials or unpublished sensitive data.
 
-## Quality gates
-No invented citations or figures; no silently inferred firm autonomy; no merging different units into spurious firm-level measures; no unsupported claims of causal effects; de-identify permitted data; comply with licenses; report uncertainty and negative evidence. Keep any synthetic/example data physically separate and visibly labelled.
+## Design
+Use pre-specified industry-year competitor sets. Measure text similarity with TF-IDF and independently validated embeddings; remove boilerplate and test length sensitivity. Measure actual commitments separately with capex, R&D, patent class distributions and documented events. Treat AI disclosure as noisy exposure, not causal treatment. Compare pre-trends and common shocks; avoid causal claims absent credible identification. Model experiments use identical scenarios, randomized firm-specific context and independent repeated draws; log exact prompts, model versions, settings and dates. Blind-code recommendation categories and report agreement, uncertainty and model dependence. No inference from model experiments directly to firm outcomes.
