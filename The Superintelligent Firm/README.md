@@ -1,28 +1,11 @@
-# The Superintelligent Firm
+# When Everyone Is Intelligent: The Paradox of Strategic Superintelligence
 
-**Target:** Strategic Organization (SAGE)
+Target: Strategic Organization. Supersedes the original orchestration-first design.
 
-**Working title:** The Superintelligent Firm: Organising for Strategic Advantage in the Age of Autonomous Intelligence
+Puzzle: common intelligence infrastructure may improve individual decision quality while reducing cross-firm strategic diversity. SSI is a provisional capability for generating valuable differentiated commitments under intelligence abundance. Distinguish recommendation similarity, actual commitment similarity, and realised relative performance. None implies the others.
 
-**Research question:** How does the orchestration of human and autonomous machine intelligence reconfigure organisational agency, coordination, and strategic adaptation?
+Mechanisms: common information and model priors, correlated recommendations, correlated commitments, competitive crowding; moderators include proprietary information, complementary assets, heterogeneous objectives, contestability and disciplined strategic dissent. Rival explanations include industry shocks, institutional isomorphism, imitation, common regulation and pre-existing trends. Convergence can be efficient; divergence can destroy value. No claim that ASI exists.
 
-## Research design
-Theory development supported by a versioned secondary-evidence programme. No claim that artificial superintelligence exists or that AI adoption proxies measure superintelligence. The empirical components are optional and must be scoped to the theoretical contribution.
+Evidence: literature novelty audit, longitudinal public filings, actual investment/product/patent commitments, controlled multi-model scenario experiments and negative cases. Separate conceptual propositions from empirical findings. No primary surveys/interviews required. Public repository: only legally redistributable nonconfidential materials; no credentials or unpublished sensitive data.
 
-## Evidence layers
-1. Peer-reviewed conceptual and empirical literature, coded for constructs and mechanisms
-2. Public organisation-level disclosures on AI adoption, autonomous systems, decision rights, and governance
-3. Country/sector contextual datasets (OECD, Eurostat, Stanford AI Index, ILO)
-4. Public AI/agent capability evaluations with provenance and release dates
-5. Contradictory cases, boundary conditions, competing theoretical explanations
-
-## Rules
-- Public repository: do not commit personal, copyrighted full-text, licensed, or confidential data.
-- All data must have licence, provenance, retrieval date, version, unit of analysis, and transformation steps.
-- Never create fabricated observations or present simulations as field evidence.
-- Do not equate AI adoption, model benchmarks, or national AI readiness with firm-level strategic superintelligence.
-- Freeze analytic datasets and code before reporting quantitative findings.
-- The project is separate from the existing 'Strategic Organization' research study in this repository.
-
-## Folders
-See data-registry/dataset-register.csv for dataset workstreams and sources/seed-sources.csv for source discovery. The current registry is a collection plan, not downloaded data.
+See methodology/evidence-protocol.md and data-registry/dataset-register.csv. The folder name is retained for stable links.
