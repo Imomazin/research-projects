@@ -1,0 +1,41 @@
+name: SSI S&L dataset acquisition
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ssi-sl-collection.yml'
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: 'Strategy and Leadership/Strategic Superintelligence'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: Strategy and Leadership/Strategic Superintelligence
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Collect public data
+        run: python scripts/collect.py
+      - name: Summarise acquisition
+        if: always()
+        run: |
+          python - <<'PY'
+          import json,pathlib
+          p=pathlib.Path('datasets/download_log.json')
+          if not p.exists(): raise SystemExit('No acquisition log')
+          rows=json.loads(p.read_text())
+          print('Successful:',sum(r['status']=='downloaded' for r in rows))
+          print('Failed:',sum(r['status']=='failed' for r in rows))
+          if not any(r['status']=='downloaded' for r in rows): raise SystemExit('No successful downloads')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ssi-sl-acquisition-log
+          path: 'Strategy and Leadership/Strategic Superintelligence/datasets/download_log.json'
