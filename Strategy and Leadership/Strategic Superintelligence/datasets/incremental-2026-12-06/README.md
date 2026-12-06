@@ -21,3 +21,7 @@ Previous corpus: main at 29c2217e9a0c88bf1c642c32db3ec75f4510ab9d. This director
 * Investment series are external aggregate data via OWID, with original provider provenance and definitions in the metadata files. The investment announcement table separates completed equity investment, announcements, total capex and guidance. Never sum overlapping announcements or mixed currencies. No firm-wide AI spending panel exists in these data. An announcement is not proof that cash was spent.
 * The public folder contains factual metadata, computed counts, evidence locators and sources. The original large SEC HTML files and third-party PDFs were downloaded for extraction, but are not republished in this public repository. Original URLs, hashes and the extraction method are available for verification.
 * Research design: combine firm-level financial outcomes, report disclosure intensity and selected documented investment events, supported by prior JRC, Epoch and WDI datasets. Avoid conflating levels of analysis. Report uncertainty, selected sample, missingness, noncausal associations, and untested constructs explicitly.
+
+## Journal-specific corpus
+
+All 547 Crossref records returned for Strategic Change (ISSN 1099-1697) from 2020 onwards are partitioned in academic/strategic-change-journal-*.csv. 521 are additional unique DOIs after comparison with the prior and expanded corpora. Total distinct DOI strings across all three are 19944. Screen document type and substantive relevance.
