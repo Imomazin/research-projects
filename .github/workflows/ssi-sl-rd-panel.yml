@@ -1,0 +1,27 @@
+name: SSI company R&D panel download
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ssi-sl-rd-panel.yml'
+permissions:
+  contents: read
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Download European Commission JRC R&D Scoreboard panel
+        run: |
+          mkdir -p evidence
+          curl --fail --location --retry 1 --max-time 120 'https://knowledge-for-policy.ec.europa.eu/sites/default/files/Scoreboard_panel_2003_2024_v2_0.xlsx' -o evidence/Scoreboard-panel-2003-2024.xlsx
+          python - <<'PY'
+          import zipfile
+          with zipfile.ZipFile('evidence/Scoreboard-panel-2003-2024.xlsx') as z:
+              assert 'xl/workbook.xml' in z.namelist()
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SSI-JRC-RD-Panel
+          path: evidence/
+          retention-days: 30
