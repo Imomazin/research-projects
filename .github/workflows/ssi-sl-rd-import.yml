@@ -1,0 +1,67 @@
+name: SSI company R&D panel import
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ssi-sl-rd-import.yml'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: Strategy and Leadership/Strategic Superintelligence
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: SSI-JRC-RD-Panel
+          run-id: 47711083713
+          github-token: ${{ github.token }}
+          path: /tmp/ssi-panel
+      - run: pip install openpyxl
+      - name: Extract attributed corporate facts
+        working-directory: 'Strategy and Leadership/Strategic Superintelligence'
+        run: |
+          python - <<'PY'
+          import csv, pathlib, collections, hashlib, json, openpyxl
+          p=pathlib.Path('/tmp/ssi-panel/Scoreboard-panel-2003-2024.xlsx')
+          w=openpyxl.load_workbook(p,read_only=True,data_only=True)
+          out=pathlib.Path('datasets/corporate/jrc-rd-panel')
+          out.mkdir(parents=True,exist_ok=True)
+          rows=w['data'].iter_rows(values_only=True)
+          header=next(rows)
+          fields=['company','company_name','year','new_country_iso','icb3_short','world_rank_new','top_comp','rnd_eur','rnd_24_def','emp','netsales_eur','capex_eur','profit_eur','mcap_eur']
+          indexes=[header.index(k) for k in fields]
+          byyear=collections.defaultdict(list); keys=collections.Counter()
+          for row in rows:
+              if not row[0] or row[3] is None: continue
+              vals=[row[i] for i in indexes]
+              byyear[int(row[3])].append(vals)
+              keys[(row[0],row[3])]+=1
+          total=sum(map(len,byyear.values()))
+          assert total>90000
+          for year, vals in sorted(byyear.items()):
+              for offset in range(0,len(vals),1000):
+                  with (out/f'company-rd-{year}-{offset//1000+1:02}.csv').open('w',newline='',encoding='utf-8') as f:
+                      writer=csv.writer(f); writer.writerow(fields);writer.writerows(vals[offset:offset+1000])
+          notes={'rows':total,'unique_company_year_keys':len(keys),'duplicate_company_year_keys':sum(v>1 for v in keys.values()),'years':{str(k):len(v) for k,v in sorted(byyear.items())},'source_sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'source':'European Commission Joint Research Centre, 2025 EU Industrial R&D Investment Scoreboard, panel 2003–2024','url':'https://knowledge-for-policy.ec.europa.eu/sites/default/files/Scoreboard_panel_2003_2024_v2_0.xlsx','retrieved':'2026-12-06','transformation':'Selected factual columns; blank values preserved; year partitions of up to 1000 rows. Original records, not imputed observations.'}
+          (out/'manifest.json').write_text(json.dumps(notes,indent=2))
+          (out/'README.md').write_text("""# Corporate R&D panel
+          
+          Source: European Commission, Joint Research Centre (JRC), 2025 EU Industrial R&D Investment Scoreboard, Scoreboard panel 2003–2024. © European Union. https://knowledge-for-policy.ec.europa.eu/economics-industrial-research-innovation-iri/data_en. Reuse of EU-owned content is authorised under CC BY 4.0 unless otherwise indicated; https://commission.europa.eu/legal-notice_en. Attribution and changes are specified in manifest.json.
+          
+          Selected factual columns from the JRC's publicly released research dataset; no raw workbook distributed. Amounts in millions of euros in the source's EUR columns; rnd_24_def is deflated R&D at 2024 conversion rates; emp is employees. R&D is firm-funded R&D, not AI-specific investment. Refer to the original workbook's variables worksheet for exact methodology. Firm identifiers can change across corporate restructurings; inspect duplicate company-year keys, mergers, missing observations and the selected high-R&D-investor sample. No causal inference on SSI or direct strategic outcomes.
+          """)
+          print(json.dumps(notes,indent=2))
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- 'datasets/corporate/jrc-rd-panel'
+          git commit -m 'Add JRC corporate R&D panel: factual company-year data'
+          git push origin HEAD:main
