@@ -1,0 +1,5 @@
+# Corporate R&D panel
+
+Source: European Commission, Joint Research Centre (JRC), 2025 EU Industrial R&D Investment Scoreboard, Scoreboard panel 2003–2024. © European Union. https://knowledge-for-policy.ec.europa.eu/economics-industrial-research-innovation-iri/data_en. Reuse of EU-owned content is authorised under CC BY 4.0 unless otherwise indicated; https://commission.europa.eu/legal-notice_en. Attribution and changes are specified in manifest.json.
+
+Selected factual columns from the JRC's publicly released research dataset; no raw workbook distributed. Amounts in millions of euros in the source's EUR columns; rnd_24_def is deflated R&D at 2024 conversion rates; emp is employees. R&D is firm-funded R&D, not AI-specific investment. Refer to the original workbook's variables worksheet for exact methodology. Firm identifiers can change across corporate restructurings; inspect duplicate company-year keys, mergers, missing observations and the selected high-R&D-investor sample. No causal inference on SSI or direct strategic outcomes.
