@@ -1,0 +1,9 @@
+# Strategic Organization: SSI and strategic choice
+Working title: Strategic Superintelligence: Who Chooses What We Choose?
+
+## Start here
+datasets/filings_2021.csv through filings_2025.csv are a census of DEFM14A filing records as indexed in the SEC quarterly master indexes for those calendar years. Counts: 311, 246, 215, 257, 235 (1,264 records). They are not unique deals or a census of all mergers. Source: https://www.sec.gov/Archives/edgar/full-index/{year}/QTR{quarter}/master.idx. Each row preserves CIK, company, form, filing date, archive filename, URL and index quarter. Repeated issuers and amended/related deals require reconciliation.
+datasets/features_2025_1.csv is a pilot retrieval ledger and whole-document keyword screening dataset; not validated construct measures. The SHA-256 is of the original complete submission file. Missing source or parsing error is explicit, never zero. Do not infer AI use or strategic authority from word counts. Raw filings can be recovered from the original URLs using the cached, throttled collector; check SEC fair-access policy and third-party rights before redistribution.
+Run from this folder: python collect.py --email YOUR_REAL_EMAIL --year 2025 --quarter 1. The script uses only Python standard library. Repeat with other years/quarters as resources allow. Cache is local; never commit personal data, credentials or confidential material.
+## Research boundary
+The historical merger corpus documents reported deliberations; it does not measure AI effects. A preregistered team decision experiment or direct organizational process evidence is essential for claims about AI. Do not classify non-disclosure as non-use. Do not recycle Strategic Change analyses. Keep the private manuscript and experimental details outside this publicly visible repository to protect anonymous review.
