@@ -1,0 +1,78 @@
+name: SSI SEC corpus
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ssi-corpus.yml'
+permissions:
+  contents: write
+jobs:
+  corpus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install lxml requests
+      - name: Retrieve and validate
+        shell: bash
+        run: |
+          python - <<'PY'
+          import csv, pathlib, re, hashlib, time, zipfile, requests
+          from lxml import html
+          from concurrent.futures import ThreadPoolExecutor
+          root=pathlib.Path('Strategic Organization/SSI'); out=root/'datasets'/'full-corpus'; out.mkdir(parents=True,exist_ok=True)
+          rows=[r for y in range(2021,2026) for r in csv.DictReader((root/'datasets'/f'filings_{y}.csv').open())]
+          assert len(rows)==1264
+          def retrieve(r):
+              a=pathlib.Path(r['filename']).stem
+              for retry in range(4):
+                  try:
+                      time.sleep(0.5*(retry+1))
+                      res=requests.get(r['source_url'],headers={'User-Agent':'SSI academic research https://imoenang.com'},timeout=120)
+                      res.raise_for_status(); b=res.content
+                      assert b'</SEC-DOCUMENT>' in b[-512:].upper()
+                      m=re.search(rb'<DOCUMENT>\s*<TYPE>DEFM14A\b(.*?)</DOCUMENT>',b,re.I|re.S)
+                      assert m
+                      t=re.search(rb'<TEXT>(.*)',m.group(1),re.I|re.S)
+                      doc=html.fromstring(t.group(1) if t else m.group(1))
+                      for el in doc.xpath('//script|//style'):el.drop_tree()
+                      for el in doc.xpath('//p|//div|//tr|//br|//li|//h1|//h2|//h3|//h4'):el.tail='\n'+(el.tail or '')
+                      p='\n'.join(re.sub(r'\s+',' ',l).strip() for l in doc.text_content().splitlines() if l.strip()).encode()
+                      return a,r,p,hashlib.sha256(b).hexdigest(),hashlib.sha256(p).hexdigest()
+                  except Exception as e:
+                      if retry==3:raise RuntimeError(f'{a}: {e}')
+          with ThreadPoolExecutor(max_workers=4) as pool:
+              results=list(pool.map(retrieve,rows))
+          assert len({x[0] for x in results})==1264
+          import zlib
+          batch=[];size=0;number=0;manifest=[]
+          def flush():
+              global number,batch,size
+              if not batch:return
+              number+=1; name=f'filings-{number:02}.zip'
+              with zipfile.ZipFile(out/name,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
+                  for a,r,p,rh,th in batch:
+                      z.writestr(a+'.txt',p)
+                      manifest.append([a,r['cik'],r['company'],r['date_filed'],r['source_url'],name,rh,th,len(p)])
+              assert (out/name).stat().st_size<30_000_000
+              with zipfile.ZipFile(out/name) as z:assert z.testzip() is None
+              batch=[];size=0
+          for item in results:
+              n=len(zlib.compress(item[2]))+2048
+              if size+n>24_000_000:flush()
+              batch.append(item);size+=n
+          flush()
+          with (out/'manifest.csv').open('w') as f:
+              w=csv.writer(f);w.writerow(['accession','cik','company','filing_date','source_url','archive','raw_sha256','text_sha256','text_bytes']);w.writerows(manifest)
+          assert len(manifest)==1264
+          PY
+      - name: Publish verified corpus
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add 'Strategic Organization/SSI/datasets/full-corpus'
+          git commit -m "Publish verified 1264 SSI primary SEC filing texts"
+          git push
