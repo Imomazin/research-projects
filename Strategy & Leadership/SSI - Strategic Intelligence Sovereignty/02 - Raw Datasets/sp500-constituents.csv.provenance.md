@@ -1,0 +1,3 @@
+Source: https://github.com/datasets/s-and-p-500-companies/blob/main/data/constituents.csv
+Blob SHA: 5149db5ddd39907cd3aeb3812f7c714bd470d7f1
+Retrieved 2026-12-11. CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ . Credit Wikipedia List of S&P 500 companies and SEC EDGAR (financial figures). Unmodified source text. Current constituent snapshot, not historical membership; deduplicate by CIK. Financials latest fiscal year only, not panel.
