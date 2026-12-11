@@ -1,0 +1,7 @@
+# Independent experimental route
+Bastani et al. (2025), PNAS, DOI 10.1073/pnas.2422633122. Public replication files verified by GitHub retrieval:
+https://raw.githubusercontent.com/obastani/GenAICanHarmLearning/main/additional_results/final_data.csv (blob b6b9babbfafc2fe5f140498cb1ed96ea00890919)
+https://raw.githubusercontent.com/obastani/GenAICanHarmLearning/main/main_regressions/problem_part3.csv (blob c882249a6c5bc454862924c9e81bb518c7d880af)
+https://raw.githubusercontent.com/obastani/GenAICanHarmLearning/main/main_regressions/problem_part2.csv (blob d9a561f88d2538a7904daafdc5bb9e5cf6855c46)
+Fetch directly; do not redistribute participant data without checking terms. Part2Tot assisted practice, Part3Tot unaided exam; GPTBase and GPTTutor randomized arms. Replicate published specification, classroom-clustered uncertainty, missingness and assignment checks. Estimate each treatment vs control and tutor vs base; no claim of decline below personal baseline. Education mechanism only.
+Managerial external validity: https://doi.org/10.48420/33741574 (300 managers, advice attribution experiment; download not verified). Include counterevidence Contractor and Reyes IZA 18792 https://www.iza.org/en/publications/dp/18792/experimental-evidence-on-the-learning-impact-of-generative-ai . No firm-level causal claim. Develop executive withdrawal test as proposed instrument, not validated measure. No dependency on restricted BCG data.
