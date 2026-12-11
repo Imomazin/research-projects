@@ -1,0 +1,6 @@
+# Causal evidence gate
+Updated 2026-12-11.
+Wiles et al. (2026), Nature Human Behaviour, https://doi.org/10.1038/s41562-026-02566-6: final N=487; no demonstrated unaided knowledge gain; not evidence of decline below baseline. Data by request with agreement, no redistribution without permission. Code https://github.com/emmawiles/Upskill_Public.
+Kadethankar and Healey (2026), https://doi.org/10.48420/33741574: 300 managers, four foreign entry decisions, contradictory advice randomized by source; no longitudinal withdrawal. Dataset https://figshare.manchester.ac.uk/articles/dataset/When_the_Machine_Advises_AI_Advice_and_Managerial_Judgment_in_International_Business/33741574 ; download and licence not verified.
+Bauer et al. https://ssrn.com/abstract=4299664: discontinuation experiment, individual skill development, raw data access unverified.
+Gate remains OPEN for firm-level causal inference. Require randomized firm-level intervention or defensible quasi-experiment with pre-exposure autonomy outcome, comparison units, verified dependency and withdrawal, and direct post-withdrawal outcome. Do not infer autonomy from profitability or outages. Individual evidence supports mechanism only. No synthetic participants. For S&L use evidence-informed framework and testable propositions unless gate passes.
