@@ -1,0 +1,1 @@
+AI Outage Tracker dataset by Mark Stockwell: https://github.com/mgstockwell/ai-outage-tracker . CC BY 4.0, unmodified source files, retrieved 2026-12-11. Selected major events; not representative of outage incidence. Yearly largest table is supplementary, not an independent sample. Verify primary sources and distinguish report counts from affected users.
