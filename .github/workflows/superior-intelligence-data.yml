@@ -1,0 +1,21 @@
+name: Superior Intelligence data validation
+on:
+  push:
+    paths:
+      - '.github/workflows/superior-intelligence-data.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Consolidate and validate
+        run: python "The Superintelligent Firm/Strategic Change/When Intelligence Destroys Advantage/code/consolidate_map_ai.py"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: map-ai-validated
+          path: "The Superintelligent Firm/Strategic Change/When Intelligence Destroys Advantage/data/processed/"
