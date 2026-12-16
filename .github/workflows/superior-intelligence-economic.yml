@@ -1,0 +1,20 @@
+name: Superior Intelligence economic acquisition
+on:
+  push:
+    paths:
+      - '.github/workflows/superior-intelligence-economic.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: python "The Superintelligent Firm/Strategic Change/When Intelligence Destroys Advantage/code/acquire_economic_panel.py"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eurostat-economic-source
+          path: "The Superintelligent Firm/Strategic Change/When Intelligence Destroys Advantage/data/processed/economic-source/"
