@@ -1,0 +1,15 @@
+# The Transformation Trust Paradox: When Organisational Capability Outpaces Employee Confidence
+
+**Provisional research question:** Under what conditions is organisational change capability disconnected from employees' confidence in change leadership, and how does such misalignment relate to subsequent engagement?
+
+## Data
+Cabinet Office Civil Service People Survey 2025 results highlights, Table 1. The 19 main organisation/group rows give reported rounded percentages for 10 measures and published percentage-point change versus 2024; do not reconstruct exact 2024 values by subtraction (rounding). The underlying 2025 survey covered 102 participating organisations and 343,961 respondents; this dataset does NOT contain 343,961 observations. CO_GROUP and MOJ_GROUP are corporate groups; DFE includes agencies. Reconcile boundaries before disaggregation or panel joins. All fields are aggregate. No individuals.
+
+## Dictionary
+`organisation_code`, `survey_year`: official display code/year. `*_pct`: published percentage or index score on 0–100 scale; `*_change_pp_vs_2024`: published signed pp change. Engagement is a composite index; remaining measures are published positive-response themes except pay (question B36). Leadership/managing change is a broad proxy for change-leadership perceptions, not a direct validated trust scale. Learning/development and resources/workload capture perceived enabling conditions, not independently measured operational capability. Do not define a naive difference score between unrelated scales as the paradox. Source locator identifies Table 1.
+
+## Expansion and analysis
+1. Download the official benchmark ODS; map organisation codes and item-level questions, response proportions, denominator/response rates, coverage and reporting definition. Preserve suppression. Use 2025 release's harmonised 2024 item/theme measures where available. Five theme compositions changed in 2025; no mixing old publication scores and recalculated scores. Establish comparability for additional years by item, not label.
+2. Seek independent capability metrics (published audit/service performance/training evidence), dated organisational transformation exposure and appropriately validated confidence/trust items. If cannot establish independence and construct validity, reframe as perceived enabling conditions and change-leadership perceptions, or obtain ethically approved multi-source data.
+3. Model engagement at t+1 conditional on baseline engagement, capability and confidence using interactions and predicted response surfaces; avoid arbitrary median splits or unvalidated difference scores. Check measurement equivalence, organisational boundary changes, selection/nonresponse, overlap, common-method variance, sector context, and uncertainty. Organisation-level associations do not establish employee-level or causal mechanisms. Treat theory/quantification as exploratory until frozen analysis plan and precision assessment.
+4. A practitioner matrix can be built from validated dimensions; use case evidence to explain mechanisms and practical remedies. Do not claim a paradox from the seed alone.
