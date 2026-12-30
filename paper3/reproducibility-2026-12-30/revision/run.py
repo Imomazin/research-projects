@@ -1,4 +1,4 @@
-"""Reviewer-targeted reproducible extension, protocol.md. Public benchmark only."""
+"""Reproducible experimental extension; see protocol.md. Public benchmark only."""
 import os
 for k in ('OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','OMP_NUM_THREADS'):os.environ[k]='1'
 import argparse, hashlib, math, json, time
@@ -9,7 +9,6 @@ from scipy.special import expit,gammaln,logsumexp
 from scipy.stats import t
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import roc_auc_score,brier_score_loss,roc_curve
-import legacy_main as LM
 import legacy_controlled as LC
 import legacy_fixed as LF
 DATA=Path('inputs/taiwan.xls')
@@ -143,6 +142,7 @@ def shadow(task):
     outmask=np.zeros(len(Y),bool);outmask[te]=True
     return seed,mode,score(xx,w).astype(np.float32),seen,outmask
 def bridge(task):
+    import legacy_main as LM
     seed,cohort=task
     # Historical main extension replay, not assumed archived main code.
     old=LM.run_one((seed,'C2','D2',1.,False))

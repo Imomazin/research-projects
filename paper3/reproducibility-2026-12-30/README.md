@@ -28,12 +28,10 @@ All tables are either plain CSV or standard gzip-compressed CSV. Individual reco
 
 ## Reproduce from this directory
 
-Python 3.12.16 was used; exact package versions are in requirements.txt. Retrieve the original UCI workbook following inputs/DATA.md. Copy the **existing repository source** for the historical controlled implementation (same original source, not duplicated in this supplement) to the local filename expected by the runner:
+Python 3.12.16 was used; exact package versions are in requirements.txt. Retrieve the original UCI workbook following inputs/DATA.md. The publication-facing historical controlled implementation is now included. Fresh and extended modes require only the public benchmark and the included code; historical archive inputs are required only for optional archival diagnostics.
 
 ```sh
 # After cloning the repository, cd to paper3/reproducibility-2026-12-30
-cp ../paper3_controlled_experiments_corrected.py revision/legacy_controlled.py
-# SHA256: 74a58590a109a93e820c61b8c4c5f94e7c0ab290a17aa4742832b3772d8b6a32
 python -m pip install -r requirements.txt
 python unpack_results.py
 python revision/run.py fresh --workers 6
@@ -46,7 +44,7 @@ python revision/deep_summarize.py
 
 For the archival diagnostic only, obtain the historical result inputs from the authors and verify their hashes in inputs/DATA.md before additionally running `python revision/run.py account`, `python revision/run.py bridge --workers 3`, `python revision/partition_bridge.py`, and `python revision/summarize.py`. These original archives are not distributed in this public release; all computed aggregate reconciliation and accounting outputs are supplied.
 
-The historical controlled source is pinned at [the base commit](https://github.com/Imomazin/research-projects/blob/6eb4e4e82323aafd85eab36f299e768a167829f1/paper3/paper3_controlled_experiments_corrected.py). When downloading only this supplement, retrieve that existing file separately and name it revision/legacy_controlled.py. The initial fresh run regenerates ephemeral target score caches needed by the two subsequent attack stages. They are not part of the publication. Copy this directory before rerunning to maintain the released benchmark and summaries. Repeated runs use deterministic simulation seeds; real deployments must use secret, appropriate randomness rather than disclosed research seeds.
+The [publication-facing controlled implementation](revision/legacy_controlled.py) preserves the executable body of historical source blob a076001ccda011e833ee1bcb4064c2a2fa9230d3 (base commit 6eb4e4e82323aafd85eab36f299e768a167829f1); only its documentation header has been revised to describe the experiment. The runner defers the historical main-archive import to the bridge diagnostic, allowing fresh and extended modes to run from a clean evidence copy without unpublished archives. The initial fresh run regenerates ephemeral target score caches needed by the two subsequent attack stages. They are not part of the publication. Copy this directory before rerunning to maintain the released benchmark and summaries. Repeated runs use deterministic simulation seeds; real deployments must use secret, appropriate randomness rather than disclosed research seeds.
 
 ## Interpretation
 
