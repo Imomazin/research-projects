@@ -23,4 +23,6 @@ for p, o, c, m, l in [("unmatched_4000", .15, "#7A7A7A", "o", "Unmatched"), ("se
     g = B[B.pool == p].set_index("attack").loc[ks]; b.errorbar(g["mean"], y + o, xerr=g["mean"] - g.ci_low, fmt=m, ms=4, color=c, capsize=2, lw=1, label=l, mfc="white" if m == "o" else c)
 b.axvline(0, color="#444444", lw=.8, ls="--", zorder=0); b.set_yticks(y, ["Direct loss", "LiRA, fixed variance", "LiRA, shrinkage variance", "OUT-only z-score", "OUT-only rank"]); b.set_xlabel("Signed membership advantage (2AUC − 1)")
 b.set_title("B  Matched and unmatched C2 attack scores", pad=30); b.legend(loc="lower center", bbox_to_anchor=(.42, 1), ncol=2, columnspacing=.8, handletextpad=.1)
-f.text(.02, -.05, "D2 has conditional ε = 2.41 in C1 and C3–C6 and ε = 4.04 in C2. Bars: 95% intervals across seeds (A: 100, B: 40)."); f.savefig(O / "Graphical_abstract.png")
+f.text(.02, -.05, "Maximum conditional accountant ε for D2: 2.41 in C1 and C3 to C6, 4.04 in C2. Bars: 95% intervals across seeds (A: 100, B: 40)."); f.savefig(O / "Graphical_abstract.png")
+from PIL import Image
+g = Image.open(O / "Graphical_abstract.png").convert("RGB"); g.resize((660, round(660 * g.height / g.width)), Image.LANCZOS).save(O / "GA.jpg", quality=88, optimize=True)
