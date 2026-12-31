@@ -1,0 +1,37 @@
+case_id,family,profile,algorithm,operation,warning,native_result,origin_configuration,recipient_configuration,evidence_condition,expected,rationale,local_gate,policy_gate,composition_gate,evidence_gate,local_only,policy_only,local_and_policy,all_contracts
+case-01,legacy creation,OpenPGP RFC 9580,ElGamal,new key,yes,pass,A,unknown,matched,deny,The standard forbids new ElGamal keys.,allow,deny,allow,allow,allow,deny,deny,deny
+case-02,legacy creation,OpenPGP RFC 9580,ElGamal,encrypt,yes,pass,A,A,matched,deny,The standard forbids new ElGamal encryption.,allow,deny,allow,allow,allow,deny,deny,deny
+case-03,legacy read,OpenPGP RFC 9580,ElGamal,legacy decrypt,yes,pass,A,A,matched,allow,Read-only legacy case with warning and matching evidence.,allow,allow,allow,allow,allow,allow,allow,allow
+case-04,legacy read,OpenPGP RFC 9580,ElGamal,legacy decrypt,no,pass,A,A,matched,deny,Strict local policy requires visible deprecation warning.,allow,deny,allow,allow,allow,deny,deny,deny
+case-05,legacy read,OpenPGP RFC 9580,ElGamal,legacy decrypt,unknown,pass,A,A,matched,review,Warning cannot be established.,allow,review,allow,allow,allow,review,review,review
+case-06,local failure,OpenPGP RFC 9580,ElGamal,legacy decrypt,yes,fail,A,A,matched,deny,Reported local validation failed.,deny,allow,allow,allow,deny,allow,deny,deny
+case-07,local uncertainty,OpenPGP RFC 9580,ElGamal,legacy decrypt,yes,unknown,A,A,matched,review,No verified local result.,review,allow,allow,allow,review,allow,review,review
+case-08,peer mismatch,OpenPGP RFC 9580,ElGamal,legacy decrypt,yes,pass,A,B,matched,deny,Archived producer and consumer configuration differ.,allow,allow,deny,allow,allow,allow,allow,deny
+case-09,peer missing,OpenPGP RFC 9580,ElGamal,legacy decrypt,yes,pass,unknown,A,matched,review,Unknown archived producer configuration.,allow,allow,review,allow,allow,allow,allow,review
+case-10,evidence mismatch,OpenPGP RFC 9580,ElGamal,legacy decrypt,yes,pass,A,A,wrong operation,deny,Evidence bound to another operation.,allow,allow,allow,deny,allow,allow,allow,deny
+case-11,evidence missing,OpenPGP RFC 9580,ElGamal,legacy decrypt,yes,pass,A,A,missing,review,No operation-specific evidence.,allow,allow,allow,review,allow,allow,allow,review
+case-12,evidence stale,OpenPGP RFC 9580,ElGamal,legacy decrypt,yes,pass,A,A,stale,review,Evidence requires refresh.,allow,allow,allow,review,allow,allow,allow,review
+case-13,evidence untrusted,OpenPGP RFC 9580,ElGamal,legacy decrypt,yes,pass,A,A,untrusted,review,Issuer not trusted by local policy.,allow,allow,allow,review,allow,allow,allow,review
+case-14,legacy read,OpenPGP RFC 9580,ElGamal,legacy decrypt,yes,pass,B,B,matched,allow,Another mutually declared legacy configuration.,allow,allow,allow,allow,allow,allow,allow,allow
+case-15,modern exchange,RFC 7748,X25519,key exchange,unknown,pass,A,A,matched,allow,Supported key exchange with matched context.,allow,allow,allow,allow,allow,allow,allow,allow
+case-16,modern exchange,RFC 7748,X25519,key exchange,unknown,pass,B,B,matched,allow,Another mutually declared exchange context.,allow,allow,allow,allow,allow,allow,allow,allow
+case-17,local failure,RFC 7748,X25519,key exchange,unknown,fail,A,A,matched,deny,Local public input validation rejected.,deny,allow,allow,allow,deny,allow,deny,deny
+case-18,local uncertainty,RFC 7748,X25519,key exchange,unknown,unknown,A,A,matched,review,Local validation result absent.,review,allow,allow,allow,review,allow,review,review
+case-19,peer mismatch,RFC 7748,X25519,key exchange,unknown,pass,A,B,matched,deny,The peer configuration agreement is false.,allow,allow,deny,allow,allow,allow,allow,deny
+case-20,peer missing,RFC 7748,X25519,key exchange,unknown,pass,A,unknown,matched,review,Peer configuration unavailable.,allow,allow,review,allow,allow,allow,allow,review
+case-21,evidence mismatch,RFC 7748,X25519,key exchange,unknown,pass,A,A,wrong operation,deny,Authenticated acquisition layer reports a different descriptor binding.,allow,allow,allow,deny,allow,allow,allow,deny
+case-22,evidence missing,RFC 7748,X25519,key exchange,unknown,pass,A,A,missing,review,Current operation evidence unavailable.,allow,allow,allow,review,allow,allow,allow,review
+case-23,evidence stale,RFC 7748,X25519,key exchange,unknown,pass,A,A,stale,review,Current operation evidence outdated.,allow,allow,allow,review,allow,allow,allow,review
+case-24,evidence untrusted,RFC 7748,X25519,key exchange,unknown,pass,A,A,untrusted,review,Evidence provenance not established.,allow,allow,allow,review,allow,allow,allow,review
+case-25,combined failure,OpenPGP RFC 9580,ElGamal,encrypt,unknown,unknown,unknown,unknown,missing,deny,Explicitly prohibited operation overrides uncertainty.,review,deny,review,review,review,deny,deny,deny
+case-26,combined failure,OpenPGP RFC 9580,ElGamal,new key,unknown,fail,unknown,unknown,missing,deny,New key generation prohibited and local check fails.,deny,deny,allow,review,deny,deny,deny,deny
+case-27,combined failure,OpenPGP RFC 9580,ElGamal,legacy decrypt,unknown,fail,unknown,unknown,stale,deny,Known local failure dominates unknowns.,deny,review,review,review,deny,review,deny,deny
+case-28,combined failure,RFC 7748,X25519,key exchange,unknown,pass,A,B,missing,deny,Confirmed mismatch dominates unavailable evidence.,allow,allow,deny,review,allow,allow,allow,deny
+case-29,combined failure,RFC 7748,X25519,key exchange,unknown,unknown,A,A,wrong operation,deny,Known incorrect binding dominates unknown local result.,review,allow,allow,deny,review,allow,review,deny
+case-30,combined uncertainty,RFC 7748,X25519,key exchange,unknown,unknown,unknown,unknown,missing,review,Several missing obligations; no known violation.,review,allow,review,review,review,allow,review,review
+case-31,scope limitation,Unrecognised protocol,ElGamal,encrypt,yes,pass,A,A,matched,review,No lifecycle conclusion about an unspecified protocol.,allow,review,allow,allow,allow,review,review,review
+case-32,scope limitation,OpenPGP RFC 9580,X25519,encrypt,unknown,pass,A,A,matched,review,This model covers the legacy OpenPGP case only.,allow,review,allow,allow,allow,review,review,review
+case-33,scope limitation,RFC 7748,X25519,encrypt,unknown,pass,A,A,matched,review,Raw X25519 contract covers key exchange only.,allow,review,allow,allow,allow,review,review,review
+case-34,scope limitation,Unrecognised protocol,X25519,key exchange,unknown,pass,A,B,matched,deny,Known configuration disagreement remains a local admission failure.,allow,review,deny,allow,allow,review,review,deny
+case-35,combined uncertainty,OpenPGP RFC 9580,ElGamal,legacy decrypt,unknown,pass,A,A,missing,review,Warning and operation evidence both unknown.,allow,review,allow,review,allow,review,review,review
+case-36,legacy read,OpenPGP RFC 9580,ElGamal,legacy decrypt,yes,pass,C,C,matched,allow,A third compatible read-only configuration.,allow,allow,allow,allow,allow,allow,allow,allow
