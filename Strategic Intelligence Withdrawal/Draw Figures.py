@@ -6,6 +6,7 @@ import numpy as np
 import pandas as pd
 P=Path(__file__).resolve().parent
 O=P/'outputs';F=P/'figures'
+F.mkdir(exist_ok=True)
 plt.rcParams.update({'font.family':'DejaVu Sans','font.size':10,'axes.labelsize':10,'axes.titlesize':11,
  'axes.spines.top':False,'axes.spines.right':False,'axes.grid':True,'grid.alpha':.18,'figure.facecolor':'white',
  'savefig.dpi':250})
