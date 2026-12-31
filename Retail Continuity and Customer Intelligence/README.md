@@ -1,6 +1,6 @@
 # Retail continuity and customer intelligence
 
-Reproduction archive for *When Recurrence Is Not Servitisation: Customer Continuity, Cadence and Decision Quality in Digital Retail*.
+Reproduction archive for *Customer Continuity and Retention in Digital Retail*.
 
 ## Sources and scope
 
